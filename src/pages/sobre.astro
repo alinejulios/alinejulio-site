@@ -9,7 +9,6 @@ import PhosphorIcon from '../components/PhosphorIcon.astro';
 import { profilePageNode } from '../data/schema';
 import { DESCRICAO_3A_PESSOA, TITULO_PROFISSIONAL } from '../data/site';
 import { CTA } from '../data/contato';
-import { palestras } from '../data/palestras';
 
 // Padrão dos cargos: só a primeira letra maiúscula (exceto siglas), mais recente
 // primeiro, como no LinkedIn. Com mais de um cargo na mesma organização, cada
@@ -80,29 +79,6 @@ const formacao = [
 const linhas = [
   { titulo: 'Experiência', itens: experiencia },
   { titulo: 'Formação', itens: formacao },
-];
-
-// Kit de palestrante: números derivados do histórico, para não desatualizar.
-const totalPalco = palestras.filter((p) => p.tipo === 'Palestra' || p.tipo === 'Workshop').length;
-const totalAulas = palestras.filter((p) => p.tipo === 'Aula' || p.tipo === 'Mentoria').length;
-const anoInicial = Math.min(...palestras.map((p) => Number(p.dataISO.slice(0, 4))));
-const numeros = [
-  { valor: String(totalPalco), rotulo: totalPalco === 1 ? 'palestra ou workshop em eventos' : 'palestras e workshops em eventos' },
-  { valor: String(totalAulas), rotulo: 'aulas e mentorias' },
-  { valor: `desde ${anoInicial}`, rotulo: 'ensinando CRO, UX Writing e SEO' },
-];
-
-const temas: { icone: 'chart-line-up' | 'chat-teardrop-text' | 'magnifying-glass'; titulo: string; texto: string }[] = [
-  { icone: 'chart-line-up', titulo: 'CRO e testes A/B', texto: 'Da métrica à hipótese, heurísticas, psicologia da conversão e o sucesso além do clique.' },
-  { icone: 'chat-teardrop-text', titulo: 'UX Writing', texto: 'Microcopy, CTAs que convertem, clareza e voz da marca nas interfaces.' },
-  { icone: 'magnifying-glass', titulo: 'SEO Semântico', texto: 'Entidades, E-E-A-T, intenção de busca, taxonomia e card sorting.' },
-];
-
-const formatos = [
-  { titulo: 'Palestra', texto: 'Para eventos e conferências, com estudos de caso reais. Presencial ou online.' },
-  { titulo: 'Workshop', texto: 'Oficina prática com exercícios, como o de transformar um dado de analytics em teste A/B.' },
-  { titulo: 'Aula', texto: 'Para cursos, escolas e universidades, ao vivo ou gravada.' },
-  { titulo: 'Mentoria', texto: 'Encontros online para pessoas ou equipes, montados a partir do desafio de quem participa.' },
 ];
 
 // Bios oficiais em três tamanhos, do menor para o maior.
@@ -261,51 +237,10 @@ const fotos = [
     <div class="mx-auto max-w-5xl space-y-14 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
         <SectionLabel tone="white" class="mb-3">Para organizadores</SectionLabel>
-        <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-brand-black">Palestras, aulas e mentorias</h2>
+        <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-brand-black">Kit de divulgação</h2>
         <p class="text-lg leading-relaxed text-brand-gray-700">
-          Levo para o palco e para a sala de aula o que aplico no dia a dia: dados de analytics, testes e escrita para interfaces. Aqui está o que você precisa para divulgar ou fazer um convite.
+          Bios e fotos para usar no material do seu evento ou da sua aula.
         </p>
-      </div>
-
-      <!-- Números (calculados a partir de src/data/palestras.ts) -->
-      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {numeros.map((n) => (
-          <div class="card flex flex-col p-6">
-            <dt class="order-2 mt-1 text-sm text-brand-gray-700">{n.rotulo}</dt>
-            <dd class="order-1 text-4xl font-extrabold tracking-tight text-brand-red">{n.valor}</dd>
-          </div>
-        ))}
-      </dl>
-      <p class="-mt-8 text-sm text-brand-gray-700">
-        Já passei por <strong>SEOcamp</strong> (São Paulo e edição online), <strong>Educa</strong>, o encontro <strong>Mulheres do SEO</strong> e a comunidade <strong>Gestão de Conteúdo</strong>.
-      </p>
-
-      <!-- Temas e formatos -->
-      <div>
-        <h3 class="mb-6 text-xl font-extrabold tracking-tight text-brand-black">Temas</h3>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {temas.map((t) => (
-            <div class="card flex items-start gap-3 p-5">
-              <PhosphorIcon name={t.icone} size={24} class="mt-0.5 shrink-0 text-brand-red" />
-              <div>
-                <h4 class="text-base font-bold text-brand-black">{t.titulo}</h4>
-                <p class="mt-1 text-sm leading-relaxed text-brand-gray-700">{t.texto}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <h3 class="mb-6 text-xl font-extrabold tracking-tight text-brand-black">Formatos</h3>
-        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {formatos.map((f) => (
-            <li class="border-l-2 border-brand-red pl-4">
-              <p class="text-base font-bold text-brand-black">{f.titulo}</p>
-              <p class="mt-1 text-sm leading-relaxed text-brand-gray-700">{f.texto}</p>
-            </li>
-          ))}
-        </ul>
       </div>
 
       <!-- Bios prontas -->
