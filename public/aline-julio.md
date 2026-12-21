@@ -34,7 +34,7 @@ Atuo na interseção entre Otimização de Taxa de Conversão (CRO), UX Writing 
 ## Docência, palestras e mentorias
 
 - **SEOcamp:** palestras sobre CRO, testes A/B e experiência do usuário (3ª e 4ª edições).
-- **Educa:** aulas sobre UX Writing, Call to Action, Card Sorting e Psicologia da Conversão, e o encontro Mulheres do SEO. Em 2027, docente dos módulos M1 (Fundamentos de CRO, Pesquisa e Experimentação) e M5 (Otimização de Páginas, Copy e Oferta) do MBA em CRO, Analytics, IA e Product Marketing.
+- **Educa:** aulas sobre UX Writing, Call to Action, Card Sorting e Psicologia da Conversão, e o encontro Mulheres do SEO. Em 2027, docente dos módulos M1 (Fundamentos de CRO, Pesquisa e Experimentação) e M5 (Otimização de Páginas, Copy e Oferta) do MBA em CRO, Analytics, IA e Product Marketing, curso com cadastro no e-MEC ([ver cadastro](https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/MjU2NTU=/93916316abe23148507bd4c260e4b878/MzY3Njg3)). Perfil de professora: [educaseo.com.br/professores/aline-julio/](https://educaseo.com.br/professores/aline-julio/).
 - **Comunidade Gestão de Conteúdo:** bate-papo gravado com Duda Razzera sobre CRO, SEO e UX Writing na experimentação (novembro de 2026).
 - **Mentorias particulares:** Fundamentos de UX Writing e Arquitetura da Informação.
 
@@ -46,7 +46,8 @@ Histórico completo, com materiais para download quando disponíveis: [alinejuli
 - Sobre: https://alinejulio.com/sobre/
 - Palestras e aulas: https://alinejulio.com/palestras/
 - LinkedIn: https://www.linkedin.com/in/alinejulio
-- Educa: https://educaseo.com.br/professor/aline-julio/
+- Perfil de professora na Educa: https://educaseo.com.br/professores/aline-julio/
+- Cadastro do MBA em CRO, Analytics, IA e Product Marketing no e-MEC (MEC): https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/MjU2NTU=/93916316abe23148507bd4c260e4b878/MzY3Njg3
 - Instagram: https://www.instagram.com/_alinejulios/ (@_alinejulios)
 - X: https://x.com/_alinejulios (@_alinejulios)
 - SEOcamp São Paulo, março de 2026: https://seocamp.com.br/edicao/sao-paulo-27-marco-2026/

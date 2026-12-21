@@ -1,11 +1,12 @@
 // Dados estruturados (JSON-LD). WebSite, Person e Organization aparecem nas
 // 3 páginas com os mesmos @id; cada página acrescenta seus próprios nós.
 import { SITE_URL, TITULO_PROFISSIONAL, DESCRICAO_3A_PESSOA, LINKS, RAZAO_SOCIAL, CNPJ } from './site';
-import type { PalestraItem } from './palestras';
+import { docenciaProxima, type PalestraItem } from './palestras';
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const EMPRESA_ID = `${SITE_URL}/#empresa`;
+export const EDUCA_ID = `${SITE_URL}/#educa`;
 
 const ENDERECO = {
   '@type': 'PostalAddress',
@@ -41,7 +42,7 @@ export const sharedNodes = [
     ],
     worksFor: [
       { '@type': 'Organization', name: 'Direcional Engenharia' },
-      { '@type': 'Organization', name: 'Educa', url: 'https://educaseo.com.br/' },
+      { '@id': EDUCA_ID },
     ],
     alumniOf: [
       { '@type': 'CollegeOrUniversity', name: 'Universidade Cruzeiro do Sul', sameAs: 'https://www.wikidata.org/wiki/Q10387785' },
@@ -74,7 +75,33 @@ export const sharedNodes = [
     founder: { '@id': PERSON_ID },
     address: ENDERECO,
   },
+  {
+    '@type': 'EducationalOrganization',
+    '@id': EDUCA_ID,
+    name: 'Educa',
+    url: 'https://educaseo.com.br/',
+  },
 ];
+
+// MBA em que Aline é docente. O cadastro no e-MEC comprova a autorização do curso,
+// e o perfil de professora na Educa comprova o vínculo.
+export const mbaCourseNode = {
+  '@type': 'Course',
+  '@id': `${SITE_URL}/palestras/#mba-cro`,
+  name: docenciaProxima.curso,
+  description: `Pós-graduação lato sensu da Educa. Aline Julio é docente dos módulos ${docenciaProxima.modulos
+    .map((m) => `${m.codigo} (${m.titulo})`)
+    .join(' e ')}.`,
+  provider: { '@id': EDUCA_ID },
+  educationalCredentialAwarded: 'Certificado de pós-graduação lato sensu (MBA)',
+  sameAs: LINKS.emecMba,
+  inLanguage: 'pt-BR',
+  hasCourseInstance: {
+    '@type': 'CourseInstance',
+    startDate: docenciaProxima.ano,
+    instructor: { '@id': PERSON_ID },
+  },
+};
 
 export const profilePageNode = {
   '@type': 'ProfilePage',

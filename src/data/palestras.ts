@@ -2,6 +2,8 @@
 // A mesma lista alimenta a página /palestras/, os cards da home e o ItemList
 // de eventos em JSON-LD (só os itens com publico: true).
 
+import { LINKS } from './site';
+
 export interface Pessoa {
   nome: string;
   linkedin: string;
@@ -199,6 +201,10 @@ export const docenciaProxima = {
   ano: '2027',
   curso: 'MBA em CRO, Analytics, IA e Product Marketing',
   instituicao: EDUCASEO,
+  links: [
+    { rotulo: 'Ver cadastro do curso no e-MEC', href: LINKS.emecMba },
+    { rotulo: 'Ver meu perfil de professora na Educa', href: LINKS.educaseo },
+  ],
   modulos: [
     {
       codigo: 'M1',

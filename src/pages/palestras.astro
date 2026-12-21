@@ -5,10 +5,10 @@ import SectionLabel from '../components/SectionLabel.astro';
 import CTABlock from '../components/CTABlock.astro';
 import PhosphorIcon from '../components/PhosphorIcon.astro';
 import { palestras, docenciaProxima } from '../data/palestras';
-import { eventListNode } from '../data/schema';
+import { eventListNode, mbaCourseNode } from '../data/schema';
 import { CTA } from '../data/contato';
 
-const schema = [eventListNode(palestras)];
+const schema = [eventListNode(palestras), mbaCourseNode];
 ---
 
 <BaseLayout
@@ -66,6 +66,15 @@ const schema = [eventListNode(palestras)];
             </li>
           ))}
         </ul>
+        <p class="mt-6 flex flex-wrap gap-x-6">
+          {docenciaProxima.links.map((l) => (
+            <a href={l.href} target="_blank" rel="noopener noreferrer" class="text-link inline-flex min-h-11 items-center gap-1.5 text-sm text-brand-black">
+              <span>{l.rotulo}</span>
+              <PhosphorIcon name="arrow-up-right" size={16} />
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          ))}
+        </p>
       </article>
 
       <div class="space-y-6">

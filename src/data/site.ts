@@ -18,7 +18,9 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/alinejulio',
   instagram: 'https://www.instagram.com/_alinejulios/',
   x: 'https://x.com/_alinejulios',
-  educaseo: 'https://educaseo.com.br/professor/aline-julio/',
+  educaseo: 'https://educaseo.com.br/professores/aline-julio/',
+  // Cadastro do MBA em CRO, Analytics, IA e Product Marketing (Educa) no e-MEC
+  emecMba: 'https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/MjU2NTU=/93916316abe23148507bd4c260e4b878/MzY3Njg3',
   seocamp: 'https://seocamp.com.br/edicao/sao-paulo-27-marco-2026/',
 };
 
