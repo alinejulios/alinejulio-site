@@ -1,6 +1,7 @@
 ---
 // "O que eu faço": o mesmo par de frentes em Início e Sobre.
 import PhosphorIcon from './PhosphorIcon.astro';
+import CTAButton from './CTAButton.astro';
 import { CTA } from '../data/contato';
 
 interface Props {
@@ -26,11 +27,7 @@ const { headingLevel: H = 'h3' } = Astro.props;
       </ul>
     </div>
     <div class="mt-8 border-t border-brand-gray-300 pt-6">
-      <a href={CTA.consultoria.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        <span>{CTA.consultoria.label}</span>
-        <PhosphorIcon name="arrow-up-right" size={20} />
-        <span class="sr-only"> (abre em nova aba)</span>
-      </a>
+      <CTAButton acao={CTA.consultoria} />
     </div>
   </div>
 

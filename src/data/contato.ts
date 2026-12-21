@@ -17,13 +17,20 @@ export interface Acao {
   label: string;
   href: string;
   external: boolean;
+  /** Para onde o botão leva: define o ícone e o aviso para leitores de tela */
+  canal: 'whatsapp' | 'linkedin';
 }
 
 export const CTA: Record<'consultoria' | 'palestra' | 'linkedin', Acao> = {
-  consultoria: { label: 'Falar sobre consultoria', href: whatsappUrl(MENSAGENS.consultoria), external: true },
-  palestra: { label: 'Convidar para palestra', href: whatsappUrl(MENSAGENS.palestra), external: true },
-  linkedin: { label: 'Acompanhar no LinkedIn', href: LINKS.linkedin, external: true },
+  consultoria: { label: 'Falar sobre consultoria no WhatsApp', href: whatsappUrl(MENSAGENS.consultoria), external: true, canal: 'whatsapp' },
+  palestra: { label: 'Convidar para palestra no WhatsApp', href: whatsappUrl(MENSAGENS.palestra), external: true, canal: 'whatsapp' },
+  linkedin: { label: 'Acompanhar no LinkedIn', href: LINKS.linkedin, external: true, canal: 'linkedin' },
 };
 
-/** Botão flutuante: mesma mensagem da consultoria */
-export const WHATSAPP_FLUTUANTE = whatsappUrl(MENSAGENS.consultoria);
+/** Botão flutuante: mensagem própria, para quem ainda não escolheu um assunto */
+export const MENSAGEM_FLUTUANTE = 'Olá, Aline! Vim pelo seu site e quero conversar sobre o meu projeto.';
+export const WHATSAPP_FLUTUANTE = whatsappUrl(MENSAGEM_FLUTUANTE);
+export const CHAMADA_FLUTUANTE = {
+  titulo: 'Vamos conversar sobre o seu projeto?',
+  acao: 'Me chame no WhatsApp',
+};

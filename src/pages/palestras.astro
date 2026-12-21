@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import CTABlock from '../components/CTABlock.astro';
 import PhosphorIcon from '../components/PhosphorIcon.astro';
+import CTAButton from '../components/CTAButton.astro';
 import { palestras, docenciaProxima } from '../data/palestras';
 import { eventListNode, mbaCourseNode } from '../data/schema';
 import { CTA } from '../data/contato';
@@ -103,11 +104,7 @@ const formatos = [
     <div class="container-site">
       <SectionHeader label="Docência & Eventos" title="Histórico de palestras e aulas" tone="ice">
         Formatos voltados para capacitação prática e debate aprofundado com foco em dados e usabilidade.
-        <a slot="action" href={CTA.palestra.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary whitespace-nowrap">
-          <span>{CTA.palestra.label}</span>
-          <PhosphorIcon name="arrow-up-right" size={20} />
-          <span class="sr-only"> (abre em nova aba)</span>
-        </a>
+        <CTAButton slot="action" acao={CTA.palestra} />
       </SectionHeader>
 
       <!-- Próxima docência: logo abaixo do título do histórico, antes dos cards -->

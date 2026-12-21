@@ -1,0 +1,28 @@
+---
+// Botão de conversão único do site. O canal decide o ícone de abertura:
+// WhatsApp mostra o logo do WhatsApp antes do texto, para a pessoa saber
+// para onde vai antes de clicar; os demais levam a seta de link externo.
+import PhosphorIcon from './PhosphorIcon.astro';
+import type { Acao } from '../data/contato';
+
+interface Props {
+  acao: Acao;
+  variant?: 'primary' | 'secondary' | 'inverse' | 'link';
+  class?: string;
+}
+
+const { acao, variant = 'primary', class: className = '' } = Astro.props;
+const whatsapp = acao.canal === 'whatsapp';
+const ext = acao.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const base = variant === 'link'
+  ? 'text-link inline-flex min-h-11 items-center gap-2'
+  : `btn btn-${variant}`;
+const aviso = whatsapp ? ' (abre o WhatsApp em nova aba)' : acao.external ? ' (abre em nova aba)' : '';
+---
+
+<a href={acao.href} class={`${base} ${className}`} data-canal={acao.canal} {...ext}>
+  {whatsapp && <PhosphorIcon name="whatsapp-logo" weight="fill" size={variant === 'link' ? 18 : 22} />}
+  <span>{acao.label}</span>
+  {!whatsapp && <PhosphorIcon name={acao.external ? 'arrow-up-right' : 'arrow-right'} size={variant === 'link' ? 16 : 20} />}
+  {aviso && <span class="sr-only">{aviso}</span>}
+</a>
