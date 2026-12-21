@@ -90,6 +90,8 @@ const fontFaceCSS = fontFaces
 <meta name="theme-color" content="#E32227" />
 
 <!--
+  Microsoft Clarity (clarity-init.js) vem antes do GA4 para que a fila
+  window.clarity já exista quando gaEvent espelhar os eventos nele.
   Google tag (gtag.js). O trecho de inicialização mora em /scripts/ga4-init.js
   (mesma origem) em vez de inline, para que a Content Security Policy (ver
   vercel.json) não precise de 'unsafe-inline' em script-src. Ele também é
@@ -97,4 +99,7 @@ const fontFaceCSS = fontFaces
   tirando esse script pesado do caminho crítico de renderização (PageSpeed:
   "reduza o JavaScript não usado" / árvore de dependências da rede).
 -->
+<script is:inline src="/scripts/clarity-init.js" defer></script>
 <script is:inline src="/scripts/ga4-init.js" defer></script>
+<!-- Mapeamento de eventos (cliques, downloads, seções vistas): docs/ga4-plano-de-eventos.md -->
+<script is:inline src="/scripts/analytics.js" defer></script>

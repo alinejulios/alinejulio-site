@@ -13,13 +13,20 @@ interface Props {
   /** Nós JSON-LD específicos da página (ProfilePage, ItemList etc.) */
   schema?: object[];
   noindex?: boolean;
+  /** Grupo de conteúdo do GA4. Padrão: primeiro segmento da rota ("inicio" na home). */
+  gaGroup?: string;
 }
 
 const { title, description, image, schema, noindex } = Astro.props;
+
+// Lido por /scripts/ga4-init.js. A 404 passa o seu explicitamente, porque ela é
+// servida em qualquer endereço que não existe.
+const segmento = Astro.url.pathname.split('/').filter(Boolean)[0];
+const gaGroup = Astro.props.gaGroup ?? (segmento ? segmento.replace(/-/g, '_') : 'inicio');
 ---
 
 <!doctype html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth" data-ga-group={gaGroup}>
   <head>
     <BaseHead title={title} description={description} image={image} noindex={noindex} />
     <SchemaGraph nodes={schema} />

@@ -16,7 +16,9 @@
     };
 
     button.addEventListener('click', () => {
-      setOpen(button.getAttribute('aria-expanded') !== 'true');
+      const abrir = button.getAttribute('aria-expanded') !== 'true';
+      setOpen(abrir);
+      if (abrir && window.gaEvent) window.gaEvent('menu_open', { cta_location: 'cabecalho' });
     });
 
     // Esc fecha o menu e devolve o foco ao botão

@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PhosphorIcon from '../components/PhosphorIcon.astro';
 ---
 
-<BaseLayout title="Página não encontrada" description="O endereço pode ter mudado." noindex>
-  <section class="bg-brand-ice py-20 md:py-32">
+<BaseLayout title="Página não encontrada" description="O endereço pode ter mudado." noindex gaGroup="erro_404">
+  <section class="bg-brand-ice py-20 md:py-32" data-ga-area="erro_404">
     <div class="container-site flex flex-col items-start gap-6">
       <!-- Aspas da marca ampliadas: único elemento gráfico da página -->
       <svg class="h-24 w-[122px] text-brand-red md:h-32 md:w-[162px]" viewBox="0.034 -0.742 0.43 0.34" fill="currentColor" aria-hidden="true">

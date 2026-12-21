@@ -23,6 +23,13 @@
         selecao.addRange(intervalo);
         try { copiou = document.execCommand('copy'); } catch { copiou = false; }
       }
+      if (window.gaEvent) {
+        window.gaEvent('copy_text', {
+          copy_target: alvo.id.replace(/-/g, '_'),
+          copy_success: copiou ? 'sim' : 'nao',
+          cta_location: 'kit_palestrante',
+        });
+      }
       rotulo.textContent = copiou ? 'Copiada' : 'Texto selecionado, é só copiar';
       setTimeout(() => { rotulo.textContent = original; }, 2500);
     });

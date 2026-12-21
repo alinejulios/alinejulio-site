@@ -33,7 +33,7 @@ const palestrasRecentes = palestras.filter((p) => p.publico).slice(0, 3);
   </PageHero>
 
   <!-- O QUE EU FAÇO (branco) -->
-  <section class="section bg-white">
+  <section class="section bg-white" data-ga-area="atuacao" data-ga-view="atuacao">
     <div class="container-site">
       <SectionHeader label="Atuação" title="O que eu faço" />
       <FrentesAtuacao />
@@ -41,7 +41,7 @@ const palestrasRecentes = palestras.filter((p) => p.publico).slice(0, 3);
   </section>
 
   <!-- PALESTRAS RECENTES (branco gelo) -->
-  <section class="section bg-brand-ice">
+  <section class="section bg-brand-ice" data-ga-area="palestras_recentes" data-ga-view="palestras_recentes">
     <div class="container-site">
       <SectionHeader label="Docência & Eventos" title="Aulas e palestras recentes" tone="ice">
         <a slot="action" href="/palestras/" class="text-link inline-flex min-h-11 items-center gap-2 text-sm text-brand-black">

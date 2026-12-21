@@ -15,6 +15,7 @@
       fechar.addEventListener('click', () => {
         cta.classList.add('is-closed');
         try { sessionStorage.setItem(CHAVE, '1'); } catch {}
+        if (window.gaEvent) window.gaEvent('whatsapp_prompt_close', { cta_location: 'botao_flutuante' });
         // O foco vai para o botão verde, que continua na tela.
         const link = cta.querySelector('a');
         if (link) link.focus();

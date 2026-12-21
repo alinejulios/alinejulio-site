@@ -20,7 +20,7 @@ const base = variant === 'link'
 const aviso = whatsapp ? ' (abre o WhatsApp em nova aba)' : acao.external ? ' (abre em nova aba)' : '';
 ---
 
-<a href={acao.href} class={`${base} ${className}`} data-canal={acao.canal} {...ext}>
+<a href={acao.href} class={`${base} ${className}`} data-canal={acao.canal} data-ga-intent={acao.intencao} {...ext}>
   {whatsapp && <PhosphorIcon name="whatsapp-logo" weight="fill" size={variant === 'link' ? 18 : 22} />}
   <span>{acao.label}</span>
   {!whatsapp && <PhosphorIcon name={acao.external ? 'arrow-up-right' : 'arrow-right'} size={variant === 'link' ? 16 : 20} />}

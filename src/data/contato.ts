@@ -19,11 +19,13 @@ export interface Acao {
   external: boolean;
   /** Para onde o botão leva: define o ícone e o aviso para leitores de tela */
   canal: 'whatsapp' | 'linkedin';
+  /** Intenção do contato, enviada ao GA4 como lead_intent no evento generate_lead */
+  intencao?: 'consultoria' | 'palestra';
 }
 
 export const CTA: Record<'consultoria' | 'palestra' | 'linkedin', Acao> = {
-  consultoria: { label: 'Falar sobre consultoria no WhatsApp', href: whatsappUrl(MENSAGENS.consultoria), external: true, canal: 'whatsapp' },
-  palestra: { label: 'Convidar pelo WhatsApp', href: whatsappUrl(MENSAGENS.palestra), external: true, canal: 'whatsapp' },
+  consultoria: { label: 'Falar sobre consultoria no WhatsApp', href: whatsappUrl(MENSAGENS.consultoria), external: true, canal: 'whatsapp', intencao: 'consultoria' },
+  palestra: { label: 'Convidar pelo WhatsApp', href: whatsappUrl(MENSAGENS.palestra), external: true, canal: 'whatsapp', intencao: 'palestra' },
   linkedin: { label: 'Acompanhar no LinkedIn', href: LINKS.linkedin, external: true, canal: 'linkedin' },
 };
 
