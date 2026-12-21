@@ -23,7 +23,7 @@ export interface Acao {
 
 export const CTA: Record<'consultoria' | 'palestra' | 'linkedin', Acao> = {
   consultoria: { label: 'Falar sobre consultoria no WhatsApp', href: whatsappUrl(MENSAGENS.consultoria), external: true, canal: 'whatsapp' },
-  palestra: { label: 'Convidar para palestra no WhatsApp', href: whatsappUrl(MENSAGENS.palestra), external: true, canal: 'whatsapp' },
+  palestra: { label: 'Convidar pelo WhatsApp', href: whatsappUrl(MENSAGENS.palestra), external: true, canal: 'whatsapp' },
   linkedin: { label: 'Acompanhar no LinkedIn', href: LINKS.linkedin, external: true, canal: 'linkedin' },
 };
 
