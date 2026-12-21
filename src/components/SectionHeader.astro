@@ -1,0 +1,34 @@
+---
+// Cabeçalho padrão de seção: rótulo + título H2 de 30px + frase de apoio opcional
+// e, à direita, uma ação opcional (slot "action"). Mesmo espaçamento em todo o site.
+// tone segue o fundo da seção: 'ice' (branco gelo) ou 'white' (branco puro).
+import SectionLabel from './SectionLabel.astro';
+
+interface Props {
+  label: string;
+  title: string;
+  tone?: 'ice' | 'white';
+  id?: string;
+}
+
+const { label, title, tone = 'white', id } = Astro.props;
+const hasIntro = Astro.slots.has('default');
+const hasAction = Astro.slots.has('action');
+---
+
+<div class="mb-10 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end">
+  <div class="max-w-3xl">
+    <SectionLabel tone={tone} class="mb-3">{label}</SectionLabel>
+    <h2 id={id} class="text-3xl font-extrabold tracking-tight text-brand-black">{title}</h2>
+    {hasIntro && (
+      <p class="mt-4 text-lg leading-relaxed text-brand-gray-700 text-pretty">
+        <slot />
+      </p>
+    )}
+  </div>
+  {hasAction && (
+    <div class="shrink-0">
+      <slot name="action" />
+    </div>
+  )}
+</div>

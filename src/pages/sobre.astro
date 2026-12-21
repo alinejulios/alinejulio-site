@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GeometricCorners from '../components/GeometricCorners.astro';
-import SectionLabel from '../components/SectionLabel.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import Quote from '../components/Quote.astro';
-import FrentesAtuacao from '../components/FrentesAtuacao.astro';
 import CTABlock from '../components/CTABlock.astro';
 import PhosphorIcon from '../components/PhosphorIcon.astro';
 import { profilePageNode } from '../data/schema';
@@ -133,87 +132,74 @@ const fotos = [
   description="Trajetória de Aline Julio desde 2019 em dados, SEO e conteúdo, com passagens por Cruzeiro do Sul Educacional, Direcional Engenharia e Educa."
   schema={[profilePageNode]}
 >
-  <!-- CABEÇALHO (branco gelo + elemento geométrico) -->
-  <section class="relative overflow-hidden border-b border-brand-gray-300 bg-brand-ice pb-16 pt-12 md:pb-24 md:pt-20">
-    <GeometricCorners composition="A" position="top-right" />
+  <!-- TOPO (no celular, a foto vem depois do texto) -->
+  <PageHero label="Trajetória profissional" title="Sobre Aline Julio">
+    <p class="mb-6 text-base font-semibold leading-snug text-brand-black">{TITULO_PROFISSIONAL}</p>
+    <p class="text-lg leading-relaxed text-brand-gray-700 sm:text-xl">{DESCRICAO_3A_PESSOA}</p>
 
-    <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col-reverse gap-8 md:flex-row md:items-center md:gap-10">
-        <div class="grow">
-          <SectionLabel class="mb-4">Trajetória profissional</SectionLabel>
+    <!-- Fotos já com a moldura do balão aplicada na arte (pessoa na frente do traço) -->
+    <img
+      slot="aside"
+      src="/images/aline-headshot.webp"
+      alt="Foto de perfil de Aline Julio"
+      width="500"
+      height="500"
+      loading="eager"
+      fetchpriority="high"
+      class="w-56 md:w-72 lg:w-80"
+    />
+  </PageHero>
 
-          <h1 class="mb-4 text-4xl font-extrabold leading-tight tracking-tight text-brand-black sm:text-5xl">
-            Sobre <span class="whitespace-nowrap">Aline Julio</span>
-          </h1>
+  <!-- TRAJETÓRIA (branco) -->
+  <section class="section bg-white">
+    <div class="container-site space-y-16 md:space-y-24">
 
-          <p class="mb-6 text-base font-semibold leading-snug text-brand-black">{TITULO_PROFISSIONAL}</p>
-
-          <p class="text-lg leading-relaxed text-brand-gray-700 sm:text-xl">{DESCRICAO_3A_PESSOA}</p>
-        </div>
-
-        <div class="shrink-0 self-start md:self-auto">
-          <!-- Fotos já com a moldura do balão aplicada na arte (pessoa na frente do traço) -->
-          <img
-            src="/images/aline-headshot.webp"
-            alt="Foto de perfil de Aline Julio"
-            width="500"
-            height="500"
-            loading="eager"
-            fetchpriority="high"
-            class="w-60 md:w-80"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTEÚDO PRINCIPAL (fundo branco para textos longos) -->
-  <section class="border-b border-brand-gray-300 bg-white py-16 md:py-20">
-    <div class="mx-auto max-w-4xl space-y-16 px-4 sm:px-6 lg:px-8">
-
-      <div class="space-y-6 leading-relaxed text-brand-gray-700">
-        <p class="text-lg leading-relaxed">
+      <div class="max-w-3xl space-y-6 text-lg leading-relaxed text-brand-gray-700">
+        <p>
           Com experiência sólida em gestão de conteúdo e SEO On-Page <strong>desde 2019</strong>, minha carreira se desenvolveu a partir de uma constatação prática: <strong>atrair tráfego qualificado é apenas metade da equação</strong>. Sem uma estratégia clara de produção, arquitetura de informação intuitiva e acompanhamento de indicadores reais de conversão, os números estagnam.
         </p>
-        <p class="text-lg leading-relaxed">
+        <p>
           Hoje, atuo na interseção entre <strong>gestão de conteúdo, branding digital e otimização de conversão (CRO)</strong>, atendendo projetos <strong>B2C</strong> (especialmente em educação e construção civil) e <strong>B2B</strong> (em empreendedorismo, finanças e tecnologia). Minha atuação é estratégica: estruturar processos de produção, governança editorial e metas quantitativas para que cada ativo gere valor mensurável à marca.
         </p>
       </div>
 
       <!-- Linha do tempo -->
-      <!-- Aviso de nova aba fora dos H3: os links o leem via aria-describedby, sem entrar no texto do título -->
-      <span id="aviso-nova-aba" hidden>Abre em nova aba</span>
-      <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
-        {linhas.map((linha) => (
-          <div>
-            <SectionLabel tone="white" as="h2" class="mb-6">{linha.titulo}</SectionLabel>
-            <ol class="space-y-6 border-l-2 border-brand-gray-300 pl-6">
-              {linha.itens.map((item) => (
-                <li class="relative">
-                  <span aria-hidden="true" class="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full bg-brand-red"></span>
-                  <p class="text-sm font-semibold text-brand-gray-700">{item.periodo}</p>
-                  <h3 class="text-lg font-bold leading-snug text-brand-black">
-                    {item.url ? (
-                      <a href={item.url} target="_blank" rel="noopener noreferrer" aria-describedby="aviso-nova-aba" class="text-link inline-flex min-h-11 items-center gap-1.5">
-                        <span>{item.org}</span>
-                        <PhosphorIcon name="arrow-up-right" size={16} />
-                      </a>
-                    ) : (
-                      item.org
-                    )}
-                  </h3>
-                  <ul class="text-base text-brand-gray-700">
-                    {item.funcoes.map((f) => <li>{f}</li>)}
-                  </ul>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
+      <div>
+        <SectionHeader label="Carreira" title="Experiência e formação" />
+        <!-- Aviso de nova aba fora dos títulos: os links o leem via aria-describedby, sem entrar no texto do título -->
+        <span id="aviso-nova-aba" hidden>Abre em nova aba</span>
+        <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
+          {linhas.map((linha) => (
+            <div>
+              <h3 class="mb-6 text-xl font-extrabold tracking-tight text-brand-black">{linha.titulo}</h3>
+              <ol class="space-y-6 border-l-2 border-brand-gray-300 pl-6">
+                {linha.itens.map((item) => (
+                  <li class="relative">
+                    <span aria-hidden="true" class="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full bg-brand-red"></span>
+                    <p class="text-sm font-semibold text-brand-gray-700">{item.periodo}</p>
+                    <h4 class="text-lg font-bold leading-snug text-brand-black">
+                      {item.url ? (
+                        <a href={item.url} target="_blank" rel="noopener noreferrer" aria-describedby="aviso-nova-aba" class="text-link-quiet inline-flex min-h-11 items-center gap-1.5">
+                          <span>{item.org}</span>
+                          <PhosphorIcon name="arrow-up-right" size={16} class="text-brand-red" />
+                        </a>
+                      ) : (
+                        item.org
+                      )}
+                    </h4>
+                    <ul class="text-base text-brand-gray-700">
+                      {item.funcoes.map((f) => <li>{f}</li>)}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
       </div>
 
       <!-- Galeria -->
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
         {fotos.map((foto) => (
           <img src={foto.src} alt={foto.alt} width="500" height="500" loading="lazy" class="w-full" />
         ))}
@@ -223,37 +209,25 @@ const fotos = [
     </div>
   </section>
 
-  <!-- O QUE EU FAÇO -->
-  <section class="border-b border-brand-gray-300 bg-brand-ice py-16 md:py-20">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-      <SectionLabel class="mb-3">Atuação</SectionLabel>
-      <h2 class="mb-8 text-3xl font-extrabold tracking-tight text-brand-black">O que eu faço</h2>
-      <FrentesAtuacao />
-    </div>
-  </section>
+  <!-- KIT DE DIVULGAÇÃO (branco gelo) -->
+  <section id="kit-palestrante" class="section scroll-mt-28 bg-brand-ice">
+    <div class="container-site space-y-12">
+      <SectionHeader label="Para organizadores" title="Kit de divulgação" tone="ice">
+        Bios e fotos para usar no material do seu evento ou da sua aula, sem pedir aprovação.
+      </SectionHeader>
 
-  <!-- KIT DE PALESTRANTE -->
-  <section id="kit-palestrante" class="scroll-mt-28 bg-white py-16 md:py-20">
-    <div class="mx-auto max-w-5xl space-y-14 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <SectionLabel tone="white" class="mb-3">Para organizadores</SectionLabel>
-        <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-brand-black">Kit de divulgação</h2>
-        <p class="text-lg leading-relaxed text-brand-gray-700">
-          Bios e fotos para usar no material do seu evento ou da sua aula.
-        </p>
-      </div>
-
-      <!-- Bios prontas -->
+      <!-- Bios prontas: a de uma linha ocupa a largura toda; as outras duas, lado a lado -->
       <div>
-        <h3 class="mb-2 text-xl font-extrabold tracking-tight text-brand-black">Bios para divulgação</h3>
-        <p class="mb-6 text-sm text-brand-gray-700">Use no material do evento sem pedir aprovação.</p>
-        <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          {bios.map((b) => (
-            <div class="card flex flex-col p-6">
-              <h4 class="text-base font-bold text-brand-black">{b.titulo}</h4>
-              <p class="mb-3 text-sm text-brand-gray-700">{b.uso}</p>
-              <p id={b.id} class="mb-5 grow text-sm leading-relaxed text-brand-gray-700">{b.texto}</p>
-              <button type="button" data-copiar={b.id} class="btn btn-secondary self-start px-4 text-sm">
+        <h3 class="mb-6 text-xl font-extrabold tracking-tight text-brand-black">Bios</h3>
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {bios.map((b, i) => (
+            <div class={`card flex flex-col p-6 ${i === 0 ? 'lg:col-span-2 lg:flex-row lg:items-center lg:gap-8' : ''}`}>
+              <div class={i === 0 ? 'lg:grow' : 'flex grow flex-col'}>
+                <h4 class="text-base font-bold text-brand-black">{b.titulo}</h4>
+                <p class="mb-3 text-sm text-brand-gray-700">{b.uso}</p>
+                <p id={b.id} class={`text-sm leading-relaxed text-brand-gray-700 ${i === 0 ? 'mb-5 lg:mb-0' : 'mb-5 grow'}`}>{b.texto}</p>
+              </div>
+              <button type="button" data-copiar={b.id} class={`btn btn-secondary shrink-0 self-start px-4 text-sm ${i === 0 ? 'lg:self-center' : ''}`}>
                 <PhosphorIcon name="copy" size={20} />
                 <span data-rotulo aria-live="polite">Copiar {b.titulo.toLowerCase()}</span>
               </button>
@@ -264,7 +238,7 @@ const fotos = [
 
       <!-- Fotos -->
       <div>
-        <h3 class="mb-6 text-xl font-extrabold tracking-tight text-brand-black">Fotos para divulgação</h3>
+        <h3 class="mb-6 text-xl font-extrabold tracking-tight text-brand-black">Fotos</h3>
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {fotosDivulgacao.map((f) => (
             <figure class="card flex items-center gap-4 p-4">
@@ -279,18 +253,6 @@ const fotos = [
             </figure>
           ))}
         </div>
-      </div>
-
-      <div class="flex flex-wrap gap-3 border-t border-brand-gray-300 pt-8">
-        <a href={CTA.palestra.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          <span>{CTA.palestra.label}</span>
-          <PhosphorIcon name="arrow-up-right" size={20} />
-          <span class="sr-only"> (abre em nova aba)</span>
-        </a>
-        <a href="/palestras/" class="btn btn-secondary">
-          <span>Ver histórico completo</span>
-          <PhosphorIcon name="arrow-right" size={20} />
-        </a>
       </div>
     </div>
   </section>

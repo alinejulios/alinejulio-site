@@ -1,0 +1,36 @@
+---
+// Topo padrão das páginas: branco gelo, composição geométrica B no canto,
+// rótulo de seção, H1 na mesma escala em todas as páginas e conteúdo livre abaixo.
+// O slot "aside" (opcional) fica à direita no desktop e abaixo do texto no celular.
+import GeometricCorners from './GeometricCorners.astro';
+import SectionLabel from './SectionLabel.astro';
+
+interface Props {
+  label: string;
+  title: string;
+}
+
+const { label, title } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<section class="relative overflow-hidden border-b border-brand-gray-300 bg-brand-ice pb-16 pt-12 md:pb-24 md:pt-20">
+  <GeometricCorners composition="B" position="top-right" />
+
+  <div class="container-site relative z-10">
+    <div class="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-3xl">
+        <SectionLabel class="mb-5">{label}</SectionLabel>
+        <h1 class="mb-6 text-[30px] font-extrabold leading-[1.1] tracking-tight text-brand-black sm:text-balance min-[375px]:text-4xl sm:text-5xl lg:text-[56px]">
+          {title}
+        </h1>
+        <slot />
+      </div>
+      {hasAside && (
+        <div class="shrink-0">
+          <slot name="aside" />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

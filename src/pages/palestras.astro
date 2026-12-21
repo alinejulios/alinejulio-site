@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GeometricCorners from '../components/GeometricCorners.astro';
-import SectionLabel from '../components/SectionLabel.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import CTABlock from '../components/CTABlock.astro';
 import PhosphorIcon from '../components/PhosphorIcon.astro';
 import { palestras, docenciaProxima } from '../data/palestras';
@@ -17,7 +17,7 @@ const anoInicial = Math.min(...palestras.map((p) => Number(p.dataISO.slice(0, 4)
 const numeros = [
   { valor: String(totalPalco), rotulo: totalPalco === 1 ? 'palestra ou workshop em eventos' : 'palestras e workshops em eventos' },
   { valor: String(totalAulas), rotulo: 'aulas e mentorias' },
-  { valor: `desde ${anoInicial}`, rotulo: 'ensinando CRO, UX Writing e SEO' },
+  { valor: String(anoInicial), rotulo: 'início da docência em CRO, UX Writing e SEO' },
 ];
 
 const temas: { icone: 'chart-line-up' | 'chat-teardrop-text' | 'magnifying-glass'; titulo: string; texto: string }[] = [
@@ -39,53 +39,41 @@ const formatos = [
   description="Palestras, aulas e mentorias de Aline Julio em CRO, UX Writing e SEO Semântico, no SEOcamp, na Educa e em empresas."
   schema={schema}
 >
-  <!-- CABEÇALHO -->
-  <section class="relative overflow-hidden border-b border-brand-gray-300 bg-brand-ice pb-16 pt-12 md:pb-24 md:pt-20">
-    <GeometricCorners composition="B" position="top-right" />
+  <!-- TOPO -->
+  <PageHero label="Docência & Comunidade" title="Palestras, aulas e mentorias">
+    <p class="text-lg leading-relaxed text-brand-gray-700 sm:text-xl">
+      Conteúdo prático em CRO, UX Writing e SEO Semântico para eventos, empresas e universidades.
+    </p>
+  </PageHero>
 
-    <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <SectionLabel class="mb-4">Docência & Comunidade</SectionLabel>
-
-      <h1 class="mb-6 text-4xl font-extrabold leading-tight tracking-tight text-brand-black sm:text-5xl">
-        Palestras, aulas e <span class="text-brand-red">mentorias</span>
-      </h1>
-
-      <p class="max-w-2xl text-lg leading-relaxed text-brand-gray-700 sm:text-xl">
-        Palestras, aulas e mentorias em CRO, UX Writing e SEO Semântico para eventos, empresas e universidades.
-      </p>
-    </div>
-  </section>
-
-  <!-- PARA ORGANIZADORES (números, temas e formatos) -->
-  <section id="para-organizadores" class="scroll-mt-28 border-b border-brand-gray-300 bg-white py-16 md:py-20">
-    <div class="mx-auto max-w-5xl space-y-14 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <SectionLabel tone="white" class="mb-3">Temas e formatos</SectionLabel>
-        <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-brand-black">Para organizadores</h2>
-        <p class="text-lg leading-relaxed text-brand-gray-700">
-          Levo para o palco e para a sala de aula o que aplico no dia a dia: dados de analytics, testes e escrita para interfaces. Veja os temas e formatos para fazer um convite.
-        </p>
-      </div>
+  <!-- PARA ORGANIZADORES (branco): números, temas e formatos -->
+  <section id="para-organizadores" class="section scroll-mt-28 bg-white">
+    <div class="container-site space-y-12">
+      <SectionHeader label="Temas e formatos" title="Para organizadores">
+        Levo para o palco e para a sala de aula o que aplico no dia a dia: dados de analytics, testes e escrita para interfaces. Veja os temas e formatos para fazer um convite.
+      </SectionHeader>
 
       <!-- Números (calculados a partir de src/data/palestras.ts) -->
-      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {numeros.map((n) => (
-          <div class="card flex flex-col p-6">
-            <dt class="order-2 mt-1 text-sm text-brand-gray-700">{n.rotulo}</dt>
-            <dd class="order-1 text-4xl font-extrabold tracking-tight text-brand-red">{n.valor}</dd>
-          </div>
-        ))}
-      </dl>
-      <p class="-mt-8 text-sm text-brand-gray-700">
-        Já passei por <strong>SEOcamp</strong> (São Paulo e edição online), <strong>Educa</strong>, o encontro <strong>Mulheres do SEO</strong> e a comunidade <strong>Gestão de Conteúdo</strong>.
-      </p>
+      <div class="space-y-4">
+        <dl class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {numeros.map((n) => (
+            <div class="card flex flex-col p-6">
+              <dt class="order-2 mt-1 text-sm text-brand-gray-700">{n.rotulo}</dt>
+              <dd class="order-1 text-4xl font-extrabold tracking-tight text-brand-red">{n.valor}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="text-sm text-brand-gray-700">
+          Já passei por <strong>SEOcamp</strong> (São Paulo e edição online), <strong>Educa</strong>, o encontro <strong>Mulheres do SEO</strong> e a comunidade <strong>Gestão de Conteúdo</strong>.
+        </p>
+      </div>
 
       <!-- Temas e formatos -->
       <div>
         <h3 class="mb-6 text-xl font-extrabold tracking-tight text-brand-black">Temas</h3>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {temas.map((t) => (
-            <div class="card flex items-start gap-3 p-5">
+            <div class="card flex items-start gap-3 p-6">
               <PhosphorIcon name={t.icone} size={24} class="mt-0.5 shrink-0 text-brand-red" />
               <div>
                 <h4 class="text-base font-bold text-brand-black">{t.titulo}</h4>
@@ -98,7 +86,7 @@ const formatos = [
 
       <div>
         <h3 class="mb-6 text-xl font-extrabold tracking-tight text-brand-black">Formatos</h3>
-        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {formatos.map((f) => (
             <li class="border-l-2 border-brand-red pl-4">
               <p class="text-base font-bold text-brand-black">{f.titulo}</p>
@@ -110,22 +98,17 @@ const formatos = [
     </div>
   </section>
 
-  <!-- LISTA -->
-  <section class="bg-white py-16 md:py-24">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-10 flex flex-col justify-between gap-4 border-b border-brand-gray-300 pb-6 sm:flex-row sm:items-center">
-        <div>
-          <h2 class="text-2xl font-extrabold tracking-tight text-brand-black">Histórico de palestras e aulas</h2>
-          <p class="mt-1 text-sm text-brand-gray-700">
-            Formatos voltados para capacitação prática e debate aprofundado com foco em dados e usabilidade.
-          </p>
-        </div>
-        <a href={CTA.palestra.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary shrink-0 whitespace-nowrap text-sm">
+  <!-- HISTÓRICO (branco gelo) -->
+  <section id="historico" class="section scroll-mt-28 bg-brand-ice">
+    <div class="container-site">
+      <SectionHeader label="Docência & Eventos" title="Histórico de palestras e aulas" tone="ice">
+        Formatos voltados para capacitação prática e debate aprofundado com foco em dados e usabilidade.
+        <a slot="action" href={CTA.palestra.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary whitespace-nowrap">
           <span>{CTA.palestra.label}</span>
           <PhosphorIcon name="arrow-up-right" size={20} />
           <span class="sr-only"> (abre em nova aba)</span>
         </a>
-      </div>
+      </SectionHeader>
 
       <!-- Próxima docência: logo abaixo do título do histórico, antes dos cards -->
       <article aria-labelledby="proxima-docencia" class="card mb-6 p-6 md:p-8">

@@ -84,6 +84,20 @@
   .text-link {
     @apply font-bold underline decoration-1 underline-offset-4 hover:decoration-2;
   }
+  /* Link discreto (listas de links, como a linha do tempo): sublinhado só no hover.
+     Use sempre com a seta de link externo ao lado, que já indica que é clicável. */
+  .text-link-quiet {
+    @apply font-bold no-underline decoration-1 underline-offset-4 hover:underline;
+  }
+
+  /* Estrutura de página: todas as seções usam a mesma largura do menu e do
+     rodapé (texto sempre na mesma margem esquerda) e o mesmo respiro vertical. */
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply border-b border-brand-gray-300 py-16 md:py-24;
+  }
 }
 
 /* Foco visível em todos os links e botões (WCAG 2.2 AA) */
