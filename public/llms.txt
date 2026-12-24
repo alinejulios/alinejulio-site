@@ -2,20 +2,48 @@
 
 > CRO Specialist | Web Analytics | Content Designer | UX Writer | Digital Marketing Strategist. Desde 2019, Aline Julio une análise de dados, SEO On-Page e gestão de conteúdo. Atua em projetos B2B e B2C e dá palestras e mentorias de UX Writing, SEO Semântico e Estratégia de Conteúdo com foco em KPIs.
 
-Site oficial de Aline Julio (nome civil: Aline Julio da Silva), com consultoria em Otimização de Taxa de Conversão (CRO), UX Writing e SEO Semântico, e o histórico de palestras, aulas e mentorias no SEOcamp, na Educa e em empresas.
+Site oficial de Aline Julio (nome civil: Aline Julio da Silva), em português do Brasil. Informações principais:
 
-## Páginas
+- **Cargo atual:** analista de UX e CRO na Direcional Engenharia e professora especialista convidada do MBA em CRO da Educa, as duas funções desde 2025.
+- **Consultoria:** diagnóstico de pontos de atrito na jornada do usuário, arquitetura de informação e formulação de hipóteses de testes, com CRO (Otimização de Taxa de Conversão), UX Writing e SEO On-Page e Semântico.
+- **Palestras, workshops, aulas e mentorias:** CRO e testes A/B, UX Writing e SEO Semântico, para eventos, empresas e universidades.
+- **Setores atendidos:** B2C, especialmente educação e construção civil, e B2B, em empreendedorismo, finanças e tecnologia.
+- **Contato:** pelos botões de WhatsApp do site ou pelo LinkedIn.
 
-- [Início](https://alinejulio.com/): Posicionamento profissional, frentes de atuação (consultoria e palestras e mentorias) e contato.
-- [Sobre](https://alinejulio.com/sobre/): Trajetória profissional desde 2019, formação, fotos e frentes de atuação.
-- [Palestras e aulas](https://alinejulio.com/palestras/): Histórico de palestras, aulas e mentorias, com slides para download quando disponíveis.
-- [Resumo em Markdown](https://alinejulio.com/aline-julio.md): Resumo completo para assistentes de IA.
+Para uma visão completa em um só arquivo, leia o Resumo em Markdown.
 
-## Links
+## Páginas principais
 
-- [LinkedIn](https://www.linkedin.com/in/alinejulio)
+- [Resumo em Markdown](https://alinejulio.com/aline-julio.md): Perfil completo em texto puro, com áreas de atuação, trajetória, formação, docência e links oficiais.
+- [Início](https://alinejulio.com/): Posicionamento profissional, consultoria, palestras recentes e contato.
+- [Sobre](https://alinejulio.com/sobre/): Trajetória desde 2019, experiência e formação.
+- [Kit de divulgação](https://alinejulio.com/sobre/#kit-palestrante): Bios oficiais em três tamanhos e fotos para eventos e aulas.
+- [Palestras e aulas](https://alinejulio.com/palestras/): Temas, formatos e histórico completo.
+- [Para organizadores](https://alinejulio.com/palestras/#para-organizadores): Temas e formatos disponíveis para convites.
+
+## Palestras, workshops e aulas
+
+- [CRO multidisciplinar: SEO, UX Writing e experimentação](https://alinejulio.com/palestras/#bate-papo-gestao-de-conteudo): Bate-papo com Duda Razzera na Comunidade Gestão de Conteúdo, novembro de 2026. O peso da usabilidade e da escrita para interfaces na experimentação.
+- [Da Métrica à Hipótese: Transformando um Dado de Analytics em Teste A/B](https://alinejulio.com/palestras/#da-metrica-a-hipotese): Workshop no SEOcamp, 4ª edição, setembro de 2026. Como transformar dados de Analytics em hipóteses testáveis.
+- [Do clique ao relacionamento: repensando o sucesso em CRO](https://alinejulio.com/palestras/#do-clique-ao-relacionamento): Palestra no SEOcamp São Paulo, 3ª edição, 27 de março de 2026. Os limites do CRO orientado apenas a cliques, dark patterns e o framework R.E.A.L.
+- [Além do Algoritmo: mulheres que transformam o mercado](https://alinejulio.com/palestras/#alem-do-algoritmo): Palestra com Ana Paula Ferreira e Rayssa Lira no encontro Mulheres do SEO, da Educa, 6 de março de 2026. Carreira e evolução do mercado de SEO e CRO.
+- [Card Sorting para Otimizar a Estrutura de Sites](https://alinejulio.com/palestras/#card-sorting): Aula na Educa, janeiro de 2026. O modelo mental do usuário na organização de conteúdo.
+- [Psicologia da Conversão: Gatilhos Mentais e Vieses Cognitivos](https://alinejulio.com/palestras/#psicologia-da-conversao): Aula na Educa, dezembro de 2025. O Triângulo da Conversão (SEO, UX e CRO) e vieses cognitivos aplicados à conversão.
+- [Call to Action: Copy de Botões que Convertem](https://alinejulio.com/palestras/#call-to-action): Aula na Educa, outubro de 2025. Verbos de ação, contexto de funil e frameworks de copywriting.
+
+## Materiais para download
+
+- [Slides: Da Métrica à Hipótese (PDF)](https://alinejulio.com/materiais/seocamp-da-metrica-a-hipotese.pdf): Workshop do SEOcamp, 4ª edição.
+- [Slides: Do clique ao relacionamento (PDF)](https://alinejulio.com/materiais/seocamp-do-clique-ao-relacionamento.pdf): Palestra do SEOcamp São Paulo, 3ª edição.
+
+## Perfis e fontes oficiais
+
+- [LinkedIn](https://www.linkedin.com/in/alinejulio): Perfil profissional.
 - [Perfil de professora na Educa](https://educaseo.com.br/professores/aline-julio/): Aline Julio é docente do MBA em CRO, Analytics, IA e Product Marketing.
 - [Cadastro do MBA no e-MEC](https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/MjU2NTU=/93916316abe23148507bd4c260e4b878/MzY3Njg3): Registro do MBA em CRO, Analytics, IA e Product Marketing da Educa no sistema do MEC.
-- [Instagram (@_alinejulios)](https://www.instagram.com/_alinejulios/)
-- [X (@_alinejulios)](https://x.com/_alinejulios)
-- [SEOcamp São Paulo, março de 2026](https://seocamp.com.br/edicao/sao-paulo-27-marco-2026/)
+
+## Optional
+
+- [SEOcamp São Paulo, março de 2026](https://seocamp.com.br/edicao/sao-paulo-27-marco-2026/): Página do evento.
+- [Instagram (@_alinejulios)](https://www.instagram.com/_alinejulios/): Perfil oficial.
+- [X (@_alinejulios)](https://x.com/_alinejulios): Perfil oficial.
