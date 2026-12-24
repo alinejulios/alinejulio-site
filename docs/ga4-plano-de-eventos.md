@@ -25,7 +25,6 @@ Propriedade: `G-WD92JJ901K`. Implementação: `public/scripts/ga4-init.js` (conf
 | `reference_click` | Links para outros sites (empresas, e-MEC, Educa, SEOcamp, coautoras, posts) | `link_domain`, `content_id`, `cta_location`, `link_text`, `link_url` | — |
 | `section_view` | Uma vez por página, quando o topo da seção passa de 60% da altura da tela | `section_name` | — |
 | `menu_open` | Abertura do menu no celular | `cta_location` | — |
-| `whatsapp_prompt_close` | Fechar o balão do botão flutuante | `cta_location` | — |
 | `page_not_found` | Página 404 | `page_location`, `page_referrer` | — |
 
 ### Valores de `cta_location` e `section_name`

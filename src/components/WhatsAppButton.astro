@@ -1,39 +1,24 @@
 ---
-// Chamada flutuante do WhatsApp: balão com a chamada + círculo verde.
-// O balão entra alguns segundos depois de a página abrir e pode ser fechado
-// (fica fechado até o fim da visita); o círculo verde continua sempre visível.
-// O conjunto some quando o rodapé entra na tela (/scripts/whatsapp-button.js).
+// Botão flutuante do WhatsApp: só o círculo verde, sem balão de chamada.
+// Some quando o rodapé entra na tela (/scripts/whatsapp-button.js).
 import PhosphorIcon from './PhosphorIcon.astro';
-import { WHATSAPP_FLUTUANTE, CHAMADA_FLUTUANTE } from '../data/contato';
+import { WHATSAPP_FLUTUANTE } from '../data/contato';
 ---
 
-<div id="whatsapp-cta" class="wa-cta" data-ga-area="botao_flutuante">
-  <!-- Exceção de cor aprovada: o verde do WhatsApp só existe neste botão. -->
-  <a
-    id="whatsapp-button"
-    href={WHATSAPP_FLUTUANTE}
-    target="_blank"
-    rel="noopener noreferrer"
-    data-canal="whatsapp"
-    data-ga-intent="projeto"
-    data-ga-text={CHAMADA_FLUTUANTE.acao}
-    class="wa-cta__link"
-  >
-    <span class="wa-cta__bubble" data-wa-bubble aria-hidden="true">
-      <span class="block text-sm font-bold leading-snug text-brand-black sm:text-base">{CHAMADA_FLUTUANTE.titulo}</span>
-      <span class="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-bold text-brand-black underline decoration-brand-red decoration-2 underline-offset-4">
-        {CHAMADA_FLUTUANTE.acao}
-      </span>
-    </span>
-    <span class="wa-cta__circle">
-      <PhosphorIcon name="whatsapp-logo" weight="fill" size={30} />
-    </span>
-    <span class="sr-only">{CHAMADA_FLUTUANTE.titulo} {CHAMADA_FLUTUANTE.acao} (abre o WhatsApp em nova aba)</span>
-  </a>
-
-  <button type="button" class="wa-cta__close" data-wa-fechar aria-label="Fechar a chamada do WhatsApp">
-    <PhosphorIcon name="x" size={16} />
-  </button>
-</div>
+<!-- Exceção de cor aprovada: o verde do WhatsApp só existe neste botão. -->
+<a
+  id="whatsapp-button"
+  href={WHATSAPP_FLUTUANTE}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Conversar no WhatsApp (abre em nova aba)"
+  title="Conversar no WhatsApp"
+  data-canal="whatsapp"
+  data-ga-area="botao_flutuante"
+  data-ga-intent="projeto"
+  class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white transition-[background-color,opacity] duration-150 hover:bg-whatsapp-hover"
+>
+  <PhosphorIcon name="whatsapp-logo" weight="fill" size={30} />
+</a>
 
 <script is:inline src="/scripts/whatsapp-button.js" defer></script>

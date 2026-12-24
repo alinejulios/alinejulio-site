@@ -32,7 +32,3 @@ export const CTA: Record<'consultoria' | 'palestra' | 'linkedin', Acao> = {
 /** Botão flutuante: mensagem própria, para quem ainda não escolheu um assunto */
 export const MENSAGEM_FLUTUANTE = 'Olá, Aline! Vim pelo seu site e quero conversar sobre o meu projeto.';
 export const WHATSAPP_FLUTUANTE = whatsappUrl(MENSAGEM_FLUTUANTE);
-export const CHAMADA_FLUTUANTE = {
-  titulo: 'Vamos conversar sobre o seu projeto?',
-  acao: 'Me chame no WhatsApp',
-};
